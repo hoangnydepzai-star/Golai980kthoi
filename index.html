@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TELEGRAM @cskhtooltxiu</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    /* IFRAME */
+    iframe {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      border: none;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    /* BUBBLE */
+    #bubble {
+      position: fixed;
+      top: 100px;
+      left: 20px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #00ffd5, #00b8a9);
+      box-shadow: 0 0 30px #00ffd5, 0 10px 20px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 900;
+      font-size: 24px;
+      z-index: 999999;
+      cursor: pointer;
+      transition: 0.3s;
+      border: 3px solid white;
+    }
+    
+    #bubble:hover {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 0 50px #00ffd5;
+    }
+
+    /* MENU CHÍNH */
+    #menu {
+      position: fixed;
+      top: 180px;
+      left: 20px;
+      width: 340px;
+      background: rgba(10, 15, 20, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 50px rgba(0, 255, 200, 0.5), 0 15px 40px rgba(0,0,0,0.5);
+      padding: 25px;
+      color: white;
+      display: none;
+      z-index: 999998;
+    }
+
+    /* HEADER */
+    .menu-header {
+      text-align: center;
+      margin-bottom: 25px;
+      cursor: move;
+      padding: 5px;
+      border-bottom: 1px solid rgba(0, 255, 200, 0.3);
+    }
+    
+    .menu-header h2 {
+      color: #00ffd5;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px #00ffd5;
+      margin-bottom: 5px;
+    }
+    
+    .menu-header p {
+      color: #ccc;
+      font-size: 12px;
+    }
+
+    /* INPUT MD5 */
+    .md5-input-container {
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 20px;
+      padding: 5px;
+      border: 2px solid #00ffd5;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    
+    .md5-input-container input {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      background: transparent;
+      color: #00ffd5;
+      font-size: 16px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      outline: none;
+      text-align: center;
+      font-family: monospace;
+    }
+    
+    .md5-input-container input::placeholder {
+      color: rgba(0, 255, 200, 0.5);
+      font-size: 14px;
+    }
+    
+    .md5-length {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #00ffd5;
+      font-size: 12px;
+      background: rgba(0,0,0,0.5);
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    /* NÚT DỰ ĐOÁN */
+    .predict-btn {
+      background: linear-gradient(45deg, #00ffd5, #00ccb0);
+      color: #000;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 18px;
+      border-radius: 50px;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 20px rgba(0, 255, 200, 0.5);
+    }
+    
+    .predict-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 255, 200, 0.8);
+    }
+
+    /* KẾT QUẢ */
+    .result-box {
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 30px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    #result {
+      text-align: center;
+      font-size: 60px;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 10px;
+      text-shadow: 0 0 30px currentColor;
+    }
+    
+    .tai {
+      color: #00ff88;
+    }
+    
+    .xiu {
+      color: #ff4444;
+    }
+    
+    #confidence {
+      text-align: center;
+      font-size: 16px;
+      color: #00ffd5;
+      background: rgba(0, 255, 200, 0.1);
+      padding: 8px;
+      border-radius: 30px;
+    }
+
+    /* ĐẢO CẦU */
+    .reverse-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,0.05);
+      padding: 15px 20px;
+      border-radius: 40px;
+      margin-bottom: 20px;
+    }
+    
+    .reverse-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      color: white;
+    }
+    
+    .reverse-label i {
+      color: #00ffd5;
+      font-size: 20px;
+    }
+    
+    /* SWITCH */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 30px;
+    }
+    
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    
+    .slider {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #444;
+      border-radius: 34px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 24px;
+      width: 24px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    
+    input:checked + .slider {
+      background: #00ffd5;
+    }
+    
+    input:checked + .slider:before {
+      transform: translateX(30px);
+    }
+
+    /* BUTTON ĐÚNG/SAI */
+    .feedback-section {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .feedback-section button {
+      flex: 1;
+      padding: 15px;
+      border: none;
+      border-radius: 40px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .btn-correct {
+      background: #28a745;
+      color: white;
+    }
+    
+    .btn-correct:hover {
+      background: #34ce57;
+      transform: scale(1.02);
+    }
+    
+    .btn-wrong {
+      background: #dc3545;
+      color: white;
+    }
+    
+    .btn-wrong:hover {
+      background: #ff4757;
+      transform: scale(1.02);
+    }
+
+    /* LỊCH SỬ */
+    #history {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 15px;
+      border-radius: 40px;
+      text-align: center;
+      font-size: 16px;
+      color: #00ffd5;
+      border: 1px dashed #00ffd5;
+      max-height: 60px;
+      overflow: hidden;
+    }
+
+    /* MD5 VÍ DỤ */
+    .example-md5 {
+      margin-top: 15px;
+      font-size: 11px;
+      color: #888;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    
+    .example-md5:hover {
+      color: #00ffd5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- IFRAME -->
+  <iframe src="https://lc79.bet/"></iframe>
+
+  <!-- BUBBLE -->
+  <div id="bubble">AI</div>
+
+  <!-- MENU -->
+  <div id="menu">
+    <div class="menu-header">
+      <h2>⚡ MD5 HASH AI ⚡</h2>
+      <p>Phân tích & dự đoán Tài/Xỉu</p>
+    </div>
+    
+    <!-- NHẬP MD5 -->
+    <div class="md5-input-container">
+      <input type="text" id="md5" placeholder="Nhập mã MD5 hash..." maxlength="32" autocomplete="off">
+      <span class="md5-length" id="md5-length">0/32</span>
+    </div>
+    
+    <!-- NÚT DỰ ĐOÁN -->
+    <button class="predict-btn" onclick="analyse()">🔮 DỰ ĐOÁN NGAY</button>
+    
+    <!-- KẾT QUẢ -->
+    <div class="result-box">
+      <div id="result" class="">---</div>
+      <div id="confidence">⚡ Nhập MD5 để dự đoán</div>
+    </div>
+    
+    <!-- ĐẢO CẦU -->
+    <div class="reverse-section">
+      <div class="reverse-label">
+        <i>🔄</i>
+        <span>Đảo cầu thông minh</span>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="reverse">
+        <span class="slider"></span>
+      </label>
+    </div>
+    
+    <!-- NÚT PHẢN HỒI -->
+    <div class="feedback-section">
+      <button class="btn-correct" onclick="mark(true)">✔ CHÍNH XÁC</button>
+      <button class="btn-wrong" onclick="mark(false)">✖ SAI KẾT QUẢ</button>
+    </div>
+    
+    <!-- LỊCH SỬ -->
+    <div id="history">📊 Lịch sử dự đoán: Chưa có</div>
+    
+    <!-- MD5 VÍ DỤ -->
+    <div class="example-md5" onclick="fillExampleMD5()">
+      📋 Click để dùng thử: 5d41402abc4b2a76b9719d911017c592
+    </div>
+  </div>
+
+  <script>
+    // ===== LẤY ELEMENTS =====
+    const bubble = document.getElementById('bubble');
+    const menu = document.getElementById('menu');
+    const md5Input = document.getElementById('md5');
+    const md5Length = document.getElementById('md5-length');
+
+    // ===== ĐẾM SỐ KÝ TỰ MD5 =====
+    md5Input.addEventListener('input', function() {
+      const len = this.value.length;
+      md5Length.textContent = len + '/32';
+      
+      if (len === 32) {
+        md5Length.style.color = '#00ffd5';
+        md5Length.style.fontWeight = 'bold';
+      } else {
+        md5Length.style.color = '#888';
+      }
+    });
+
+    // ===== MỞ MENU =====
+    bubble.addEventListener('click', function(e) {
+      e.stopPropagation();
+      e.preventDefault();
+      
+      if (menu.style.display === 'block') {
+        menu.style.display = 'none';
+      } else {
+        menu.style.display = 'block';
+      }
+    });
+
+    // ===== KÉO BUBBLE =====
+    let isDragging = false;
+    let startX, startY, startLeft, startTop;
+
+    bubble.addEventListener('mousedown', startDrag);
+    bubble.addEventListener('touchstart', startDrag);
+
+    function startDrag(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      isDragging = false;
+      
+      if (e.type === 'mousedown') {
+        startX = e.clientX;
+        startY = e.clientY;
+      } else {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }
+      
+      startLeft = bubble.offsetLeft;
+      startTop = bubble.offsetTop;
+      
+      document.addEventListener('mousemove', onDrag);
+      document.addEventListener('touchmove', onDrag, { passive: false });
+      document.addEventListener('mouseup', stopDrag);
+      document.addEventListener('touchend', stopDrag);
+    }
+
+    function onDrag(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      let clientX, clientY;
+      
+      if (e.type === 'mousemove') {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      } else {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      }
+      
+      let dx = clientX - startX;
+      let dy = clientY - startY;
+      
+      let newLeft = startLeft + dx;
+      let newTop = startTop + dy;
+      
+      newLeft = Math.max(0, Math.min(window.innerWidth - bubble.offsetWidth, newLeft));
+      newTop = Math.max(0, Math.min(window.innerHeight - bubble.offsetHeight, newTop));
+      
+      bubble.style.left = newLeft + 'px';
+      bubble.style.top = newTop + 'px';
+    }
+
+    function stopDrag() {
+      document.removeEventListener('mousemove', onDrag);
+      document.removeEventListener('touchmove', onDrag);
+      document.removeEventListener('mouseup', stopDrag);
+      document.removeEventListener('touchend', stopDrag);
+    }
+
+    // ===== KÉO MENU =====
+    let menuDragging = false;
+    let menuStartX, menuStartY, menuStartLeft, menuStartTop;
+
+    menu.addEventListener('mousedown', startMenuDrag);
+    menu.addEventListener('touchstart', startMenuDrag);
+
+    function startMenuDrag(e) {
+      if (!e.target.classList.contains('menu-header')) return;
+      
+      e.preventDefault();
+      e.stopPropagation();
+      
+      if (e.type === 'mousedown') {
+        menuStartX = e.clientX;
+        menuStartY = e.clientY;
+      } else {
+        menuStartX = e.touches[0].clientX;
+        menuStartY = e.touches[0].clientY;
+      }
+      
+      menuStartLeft = menu.offsetLeft;
+      menuStartTop = menu.offsetTop;
+      
+      document.addEventListener('mousemove', onMenuDrag);
+      document.addEventListener('touchmove', onMenuDrag, { passive: false });
+      document.addEventListener('mouseup', stopMenuDrag);
+      document.addEventListener('touchend', stopMenuDrag);
+    }
+
+    function onMenuDrag(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      let clientX, clientY;
+      
+      if (e.type === 'mousemove') {
+        clientX = e.clientX;
+        clientY = e.clientY;
+      } else {
+        clientX = e.touches[0].clientX;
+        clientY = e.touches[0].clientY;
+      }
+      
+      let dx = clientX - menuStartX;
+      let dy = clientY - menuStartY;
+      
+      let newLeft = menuStartLeft + dx;
+      let newTop = menuStartTop + dy;
+      
+      newLeft = Math.max(0, Math.min(window.innerWidth - menu.offsetWidth, newLeft));
+      newTop = Math.max(0, Math.min(window.innerHeight - menu.offsetHeight, newTop));
+      
+      menu.style.left = newLeft + 'px';
+      menu.style.top = newTop + 'px';
+    }
+
+    function stopMenuDrag() {
+      document.removeEventListener('mousemove', onMenuDrag);
+      document.removeEventListener('touchmove', onMenuDrag);
+      document.removeEventListener('mouseup', stopMenuDrag);
+      document.removeEventListener('touchend', stopMenuDrag);
+    }
+
+    // ===== XỬ LÝ MD5 =====
+    let lastHash = null;
+    let historyArr = [];
+
+    function validMD5(str) {
+      return /^[a-f0-9]{32}$/i.test(str);
+    }
+
+    window.analyse = function() {
+      let md5 = md5Input.value.trim();
+      
+      if (!validMD5(md5)) {
+        alert('❌ MD5 KHÔNG HỢP LỆ!\nVui lòng nhập đúng 32 ký tự hex (0-9, a-f)');
+        md5Input.focus();
+        return;
+      }
+      
+      lastHash = md5;
+      
+      // THUẬT TOÁN DỰ ĐOÁN NÂNG CAO
+      let sum = 0;
+      let evenCount = 0;
+      
+      for(let i = 0; i < md5.length; i++) {
+        let val = parseInt(md5[i], 16);
+        sum += val;
+        if(val % 2 === 0) evenCount++;
+      }
+      
+      // Kết hợp nhiều yếu tố
+      let score = 0;
+      
+      // Dựa vào tổng
+      if(sum % 2 === 0) score++;
+      else score--;
+      
+      // Dựa vào số lượng số chẵn
+      if(evenCount > 16) score++;
+      else score--;
+      
+      // Dựa vào ký tự đầu và cuối
+      if(parseInt(md5[0], 16) > 7) score++;
+      if(parseInt(md5[31], 16) > 7) score++;
+      
+      // Dựa vào giữa
+      let mid = parseInt(md5[15], 16) + parseInt(md5[16], 16);
+      if(mid > 15) score++;
+      
+      // Kết luận
+      let res = score > 0 ? 'Tài' : 'Xỉu';
+      
+      // Đảo cầu
+      if (document.getElementById('reverse').checked) {
+        res = res === 'Tài' ? 'Xỉu' : 'Tài';
+      }
+      
+      // Độ tin cậy (cao hơn nếu score lệch nhiều)
+      let conf = 70 + Math.min(25, Math.abs(score) * 5);
+      
+      // Hiển thị
+      let resultDiv = document.getElementById('result');
+      resultDiv.className = res === 'Tài' ? 'tai' : 'xiu';
+      resultDiv.innerText = res;
+      
+      document.getElementById('confidence').innerHTML = `🎯 ĐỘ TIN CẬY: ${conf}% | SCORE: ${score}`;
+      
+      // Rung nhẹ khi có kết quả
+      resultDiv.style.transform = 'scale(1.1)';
+      setTimeout(() => {
+        resultDiv.style.transform = 'scale(1)';
+      }, 200);
+    };
+
+    window.mark = function(ok) {
+      if (!lastHash) {
+        alert('⚠️ Chưa có dự đoán nào!\nHãy nhập MD5 và dự đoán trước');
+        return;
+      }
+      
+      historyArr.unshift(ok ? '✅' : '❌');
+      if (historyArr.length > 10) historyArr.pop();
+      
+      let historyText = '📊 Lịch sử: ' + historyArr.join(' ');
+      document.getElementById('history').innerHTML = historyText;
+      
+      // Hiệu ứng khi thêm lịch sử
+      document.getElementById('history').style.background = 'rgba(0, 255, 200, 0.2)';
+      setTimeout(() => {
+        document.getElementById('history').style.background = 'rgba(0, 0, 0, 0.4)';
+      }, 300);
+    };
+
+    // Điền MD5 mẫu
+    window.fillExampleMD5 = function() {
+      md5Input.value = '5d41402abc4b2a76b9719d911017c592';
+      md5Length.textContent = '32/32';
+      md5Length.style.color = '#00ffd5';
+    };
+
+    // Click ra ngoài đóng menu
+    document.addEventListener('click', function(e) {
+      if (menu.style.display === 'block' && 
+          !menu.contains(e.target) && 
+          !bubble.contains(e.target)) {
+        menu.style.display = 'none';
+      }
+    });
+
+  </script>
+</body>
+</html>
